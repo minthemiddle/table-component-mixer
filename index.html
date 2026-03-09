@@ -1,0 +1,1454 @@
+<!doctype html>
+<html
+  lang="de"
+  data-link-theme="editorial-red"
+  data-box-style="soft"
+  data-spacing-scale="normal"
+  data-page-bg="clean"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Table.Media Link Demo</title>
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link
+      href="https://fonts.bunny.net/css?family=roboto-slab:400,700"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-strong: #f8f8f8;
+        --border: #e5e7eb;
+        --text: #111827;
+        --muted: #6b7280;
+        --accent-strong: #eb0b0b;
+        --link: color-mix(in oklab, var(--accent-strong) 72%, white 28%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 82%, black 8%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 38%, #6b7280 62%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 8%, white 92%);
+        --page-max-width: 1120px;
+        --page-padding-x: 20px;
+        --page-padding-top: 32px;
+        --page-padding-bottom: 80px;
+        --section-padding: 24px;
+        --section-gap: 20px;
+        --grid-gap: 16px;
+        --card-radius: 18px;
+        --card-border-width: 1px;
+        --card-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+      }
+
+      html[data-link-theme="editorial-red"] {
+        --link: color-mix(in oklab, var(--accent-strong) 72%, white 28%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 82%, black 8%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 38%, #6b7280 62%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 8%, white 92%);
+      }
+
+      html[data-link-theme="classic-blue"] {
+        --link: #0f5cc0;
+        --link-hover: #0b4692;
+        --link-visited: #6f5b95;
+        --accent-soft: color-mix(in oklab, #0f5cc0 8%, white 92%);
+      }
+
+      html[data-link-theme="ink-plum"] {
+        --link: #7a2348;
+        --link-hover: #581833;
+        --link-visited: #6e5a6b;
+        --accent-soft: color-mix(in oklab, #7a2348 8%, white 92%);
+      }
+
+      html[data-link-theme="forest-teal"] {
+        --link: #0d6a67;
+        --link-hover: #084f4d;
+        --link-visited: #5d6f70;
+        --accent-soft: color-mix(in oklab, #0d6a67 8%, white 92%);
+      }
+
+      html[data-link-theme="amber-brown"] {
+        --link: #8a4b00;
+        --link-hover: #653600;
+        --link-visited: #78665c;
+        --accent-soft: color-mix(in oklab, #8a4b00 8%, white 92%);
+      }
+
+      html[data-link-theme="graphite"] {
+        --link: #2f3747;
+        --link-hover: #111827;
+        --link-visited: #6b7280;
+        --accent-soft: color-mix(in oklab, #2f3747 8%, white 92%);
+      }
+
+      html[data-link-theme="graphite-red-dark"] {
+        --link: color-mix(in oklab, var(--accent-strong) 14%, #232833 86%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 24%, #0f1720 76%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 8%, #5f6670 92%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 5%, #f4f5f7 95%);
+      }
+
+      html[data-link-theme="graphite-red-darker"] {
+        --link: color-mix(in oklab, var(--accent-strong) 18%, #1d222c 82%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 30%, #0b1118 70%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 9%, #59606b 91%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 6%, #f3f4f6 94%);
+      }
+
+      html[data-link-theme="warm-gray-red"] {
+        --link: color-mix(in oklab, var(--accent-strong) 16%, #2f2927 84%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 28%, #1f1a17 72%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 10%, #6f6762 90%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 6%, #f7f5f3 94%);
+      }
+
+      html[data-link-theme="cool-gray-red"] {
+        --link: color-mix(in oklab, var(--accent-strong) 14%, #283244 86%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 24%, #111827 76%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 8%, #667085 92%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 5%, #f4f6f8 95%);
+      }
+
+      html[data-link-theme="stone-red"] {
+        --link: color-mix(in oklab, var(--accent-strong) 18%, #3c352f 82%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 30%, #201b18 70%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 9%, #746c66 91%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 6%, #f6f4f1 94%);
+      }
+
+      html[data-link-theme="newsprint-classic"] {
+        --bg: #f2eee6;
+        --surface: #fbf8f1;
+        --surface-strong: #f6f1e8;
+        --border: #d8cfbf;
+        --text: #1f1a16;
+        --muted: #6d6258;
+        --accent-strong: #b61f1f;
+        --link: color-mix(in oklab, var(--accent-strong) 44%, #1f1a16 56%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 60%, #120f0d 40%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 14%, #7a6f64 86%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 7%, #fbf8f1 93%);
+      }
+
+      html[data-link-theme="midnight-broadcast"] {
+        --bg: #0f141b;
+        --surface: #161c24;
+        --surface-strong: #1b2330;
+        --border: #2d3748;
+        --text: #eef2f7;
+        --muted: #9aa6b6;
+        --accent-strong: #ff4d4d;
+        --link: color-mix(in oklab, var(--accent-strong) 46%, #dbe7f5 54%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 62%, white 38%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 16%, #8f99aa 84%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 10%, #161c24 90%);
+      }
+
+      html[data-link-theme="signal-paper"] {
+        --bg: #fff7f0;
+        --surface: #fffdf9;
+        --surface-strong: #fff4ea;
+        --border: #f0d7c2;
+        --text: #201713;
+        --muted: #7d6557;
+        --accent-strong: #ff6a00;
+        --link: color-mix(in oklab, var(--accent-strong) 58%, #7a1f00 42%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 72%, #521300 28%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 20%, #8d7366 80%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 9%, white 91%);
+      }
+
+      html[data-link-theme="data-ledger"] {
+        --bg: #f4f7f7;
+        --surface: #ffffff;
+        --surface-strong: #eef4f3;
+        --border: #d1ddda;
+        --text: #122025;
+        --muted: #5f7278;
+        --accent-strong: #007a6c;
+        --link: color-mix(in oklab, var(--accent-strong) 70%, #10353a 30%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 82%, #071b1e 18%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 18%, #708386 82%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 8%, white 92%);
+      }
+
+      html[data-link-theme="magazine-lux"] {
+        --bg: #f8f2ed;
+        --surface: #fffdfa;
+        --surface-strong: #f7efe7;
+        --border: #dfd0c0;
+        --text: #1c1718;
+        --muted: #736266;
+        --accent-strong: #8f123d;
+        --link: color-mix(in oklab, var(--accent-strong) 62%, #3a1020 38%);
+        --link-hover: color-mix(in oklab, var(--accent-strong) 78%, #210911 22%);
+        --link-visited: color-mix(in oklab, var(--accent-strong) 16%, #7a6d73 84%);
+        --accent-soft: color-mix(in oklab, var(--accent-strong) 7%, white 93%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.55 "Roboto Slab", Georgia, serif;
+      }
+
+      a {
+        color: var(--link);
+      }
+
+      a:hover {
+        color: var(--link-hover);
+      }
+
+      a:visited {
+        color: var(--link-visited);
+      }
+
+      .page {
+        max-width: var(--page-max-width);
+        margin: 0 auto;
+        padding:
+          var(--page-padding-top)
+          var(--page-padding-x)
+          var(--page-padding-bottom);
+      }
+
+      .theme-bar {
+        position: sticky;
+        top: 14px;
+        z-index: 60;
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 16px;
+      }
+
+      .theme-picker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 8px 30px rgba(17, 24, 39, 0.08);
+        backdrop-filter: blur(10px);
+      }
+
+      .theme-picker label {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .picker-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .theme-picker select {
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--text);
+        font: inherit;
+      }
+
+      .hero,
+      .section,
+      .footer {
+        background: var(--surface);
+        border: var(--card-border-width) solid var(--border);
+        border-radius: var(--card-radius);
+        padding: var(--section-padding);
+        box-shadow: var(--card-shadow);
+      }
+
+      .section,
+      .footer {
+        margin-top: var(--section-gap);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .eyebrow {
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .display {
+        display: block;
+        margin-top: 8px;
+        font-size: clamp(2rem, 4vw, 3.3rem);
+        line-height: 1.05;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .display:hover {
+        color: var(--link-hover);
+      }
+
+      .intro {
+        margin-top: 12px;
+        max-width: 70ch;
+        color: var(--muted);
+      }
+
+      .specimen-grid,
+      .card-grid,
+      .footer-grid {
+        display: grid;
+        gap: var(--grid-gap);
+      }
+
+      .specimen-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        margin-top: calc(var(--grid-gap) + 4px);
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        margin-top: var(--grid-gap);
+      }
+
+      .specimen,
+      .card,
+      .briefing-card {
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+      }
+
+      .label {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .inline-copy {
+        max-width: 68ch;
+      }
+
+      .inline-copy a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.12em;
+      }
+
+      .inline-copy a:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      .state-default,
+      .state-hover,
+      .state-visited {
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+      }
+
+      .state-hover {
+        color: var(--link-hover);
+      }
+
+      .state-visited {
+        color: var(--link-visited);
+      }
+
+      .headline-link {
+        display: inline;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 1.7rem;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+
+      .headline-link:hover,
+      .headline-link.is-hover {
+        color: var(--link-hover);
+      }
+
+      .standfirst {
+        margin-top: 10px;
+        color: var(--muted);
+      }
+
+      .kicker {
+        color: var(--link);
+        font-size: 0.9rem;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .kicker:hover,
+      .kicker.is-hover {
+        color: var(--link-hover);
+      }
+
+      .ticker {
+        padding-left: 20px;
+      }
+
+      .ticker li + li {
+        margin-top: 10px;
+      }
+
+      .ticker a {
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+      }
+
+      .nav-row,
+      .action-row,
+      .meta-row,
+      .social-row,
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .nav-link,
+      .footer-link {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .nav-link:hover,
+      .nav-link.is-hover,
+      .footer-link:hover,
+      .footer-link.is-hover {
+        color: var(--link-hover);
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+      }
+
+      .crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .crumbs a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .crumbs a:hover,
+      .crumbs a.is-hover {
+        color: var(--link-hover);
+      }
+
+      .button-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.98rem;
+        font-weight: 700;
+      }
+
+      .button-link.primary {
+        background: var(--accent-strong);
+        color: #fff;
+      }
+
+      .button-link.primary:hover,
+      .button-link.primary.is-hover {
+        background: #c80f0f;
+        color: #fff;
+      }
+
+      .button-link.secondary {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .button-link.secondary:hover,
+      .button-link.secondary.is-hover {
+        border-color: #d1d5db;
+        background: #f9fafb;
+        color: var(--text);
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .text-link:hover,
+      .text-link.is-hover {
+        color: var(--link-hover);
+      }
+
+      .share-link,
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .share-link:hover,
+      .share-link.is-hover,
+      .social-link:hover,
+      .social-link.is-hover {
+        background: var(--accent-soft);
+        border-color: #d1d5db;
+        color: var(--link-hover);
+      }
+
+      .external::after {
+        content: " ↗";
+        font-size: 0.9em;
+      }
+
+      .tag-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f3f4f6;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+      }
+
+      .tag-link:hover,
+      .tag-link.is-hover {
+        background: var(--accent-soft);
+        color: var(--link-hover);
+      }
+
+      .author-link {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .author-link:hover,
+      .author-link.is-hover {
+        color: var(--link-hover);
+      }
+
+      .briefing-card {
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .briefing-card:hover,
+      .briefing-card.is-hover {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+      }
+
+      .briefing-link {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+
+      .briefing-link:hover,
+      .briefing-link.is-hover {
+        color: var(--link-hover);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .divider {
+        height: 1px;
+        margin: 16px 0;
+        background: var(--border);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        margin-top: 16px;
+      }
+
+      .hero-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.8fr);
+        gap: calc(var(--grid-gap) + 4px);
+        align-items: start;
+      }
+
+      .lede-box,
+      .podcast-card,
+      .toc-panel,
+      .article-shell,
+      .paywall-card,
+      .teaser-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+
+      .lede-box,
+      .toc-panel,
+      .article-shell,
+      .paywall-card,
+      .podcast-card,
+      .teaser-card {
+        padding: calc(var(--section-padding) - 4px);
+      }
+
+      .featured-stack,
+      .podcast-grid {
+        display: grid;
+        gap: var(--grid-gap);
+      }
+
+      .featured-story {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+        gap: calc(var(--grid-gap) + 4px);
+        align-items: center;
+      }
+
+      .featured-story + .featured-story {
+        margin-top: var(--grid-gap);
+      }
+
+      .placeholder-image {
+        min-height: 220px;
+        border-radius: 14px;
+        background:
+          linear-gradient(
+            135deg,
+            color-mix(in oklab, var(--accent-strong) 12%, white),
+            color-mix(in oklab, var(--accent-strong) 2%, #dbe1e8)
+          );
+        border: 1px solid color-mix(in oklab, var(--accent-strong) 10%, var(--border));
+      }
+
+      .placeholder-image.square {
+        min-height: 0;
+        aspect-ratio: 1;
+      }
+
+      .byline {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .headline-link.block {
+        display: block;
+      }
+
+      .headline-link.large {
+        font-size: clamp(1.6rem, 2vw, 2.2rem);
+      }
+
+      .headline-link.medium {
+        font-size: 1.35rem;
+      }
+
+      .utility-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        min-height: 36px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .utility-button:hover,
+      .utility-button.is-hover {
+        background: #f9fafb;
+        color: var(--text);
+      }
+
+      .toc-list {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .toc-list li + li {
+        margin-top: 8px;
+      }
+
+      .toc-list a {
+        text-decoration: underline;
+        text-underline-offset: 0.12em;
+      }
+
+      .toc-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .toc-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+
+      .toc-pill:hover,
+      .toc-pill.is-hover {
+        background: #f9fafb;
+        color: var(--link-hover);
+      }
+
+      .article-shell {
+        max-width: 860px;
+      }
+
+      .article-headline {
+        font-size: clamp(2rem, 4vw, 2.9rem);
+        line-height: 1.08;
+        font-weight: 700;
+      }
+
+      .article-summary {
+        margin-top: 12px;
+        font-size: 1.1rem;
+        color: color-mix(in oklab, var(--text) 75%, white);
+      }
+
+      .article-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .article-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .article-body {
+        margin-top: 24px;
+        max-width: 65ch;
+      }
+
+      .article-body p + p {
+        margin-top: 16px;
+      }
+
+      .article-body a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.12em;
+      }
+
+      .caption {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-style: italic;
+      }
+
+      .paywall-card {
+        margin-top: 24px;
+        text-align: center;
+      }
+
+      .paywall-title {
+        font-size: 1.8rem;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+
+      .paywall-copy {
+        margin: 12px auto 0;
+        max-width: 36ch;
+        color: var(--muted);
+      }
+
+      .input-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 18px;
+      }
+
+      .email-input {
+        min-width: min(100%, 320px);
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+      }
+
+      html[data-link-theme="midnight-broadcast"] .theme-picker select,
+      html[data-link-theme="midnight-broadcast"] .email-input {
+        border-color: #3d4a60;
+        background: #111821;
+        color: var(--text);
+      }
+
+      html[data-link-theme="midnight-broadcast"] .theme-picker {
+        background: rgba(22, 28, 36, 0.92);
+      }
+
+      html[data-link-theme="midnight-broadcast"] .button-link.secondary:hover,
+      html[data-link-theme="midnight-broadcast"] .button-link.secondary.is-hover,
+      html[data-link-theme="midnight-broadcast"] .utility-button:hover,
+      html[data-link-theme="midnight-broadcast"] .utility-button.is-hover,
+      html[data-link-theme="midnight-broadcast"] .toc-pill:hover,
+      html[data-link-theme="midnight-broadcast"] .toc-pill.is-hover,
+      html[data-link-theme="midnight-broadcast"] .share-link:hover,
+      html[data-link-theme="midnight-broadcast"] .share-link.is-hover,
+      html[data-link-theme="midnight-broadcast"] .social-link:hover,
+      html[data-link-theme="midnight-broadcast"] .social-link.is-hover {
+        background: #202938;
+        border-color: #445169;
+      }
+
+      html[data-link-theme="midnight-broadcast"] .placeholder-image {
+        background:
+          linear-gradient(
+            135deg,
+            color-mix(in oklab, var(--accent-strong) 12%, #243041),
+            color-mix(in oklab, var(--accent-strong) 4%, #18202b)
+          );
+        border-color: color-mix(in oklab, var(--accent-strong) 14%, #334155 86%);
+      }
+
+      .paywall-note {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .podcast-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .podcast-title {
+        display: block;
+        margin-top: 14px;
+        color: var(--text);
+        text-decoration: none;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        font-weight: 700;
+      }
+
+      .podcast-title:hover,
+      .podcast-title.is-hover {
+        color: var(--link-hover);
+      }
+
+      .podcast-meta {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .mini-dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 8px;
+        border-radius: 999px;
+        background: var(--accent-strong);
+      }
+
+      html[data-box-style="flat"] {
+        --card-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        --card-radius: 8px;
+      }
+
+      html[data-box-style="boxless"] {
+        --card-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        --card-radius: 0px;
+        --card-border-width: 0px;
+      }
+
+      html[data-box-style="soft"] {
+        --card-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+        --card-radius: 18px;
+      }
+
+      html[data-box-style="elevated"] {
+        --card-shadow: 0 16px 40px rgba(17, 24, 39, 0.12);
+        --card-radius: 20px;
+      }
+
+      html[data-box-style="outlined"] {
+        --card-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        --card-radius: 14px;
+        --card-border-width: 2px;
+      }
+
+      html[data-spacing-scale="compact"] {
+        --page-padding-top: 20px;
+        --page-padding-bottom: 48px;
+        --section-padding: 18px;
+        --section-gap: 14px;
+        --grid-gap: 12px;
+      }
+
+      html[data-spacing-scale="normal"] {
+        --page-padding-top: 32px;
+        --page-padding-bottom: 80px;
+        --section-padding: 24px;
+        --section-gap: 20px;
+        --grid-gap: 16px;
+      }
+
+      html[data-spacing-scale="airy"] {
+        --page-padding-top: 44px;
+        --page-padding-bottom: 100px;
+        --section-padding: 30px;
+        --section-gap: 28px;
+        --grid-gap: 22px;
+      }
+
+      html[data-page-bg="clean"] {
+        --bg: #ffffff;
+      }
+
+      html[data-page-bg="warm-paper"] {
+        --bg: #f6f1ea;
+      }
+
+      html[data-page-bg="cool-mist"] {
+        --bg: #eff3f6;
+      }
+
+      html[data-page-bg="editorial-stage"] {
+        --bg:
+          radial-gradient(circle at top left, rgba(235, 11, 11, 0.06), transparent 28%),
+          linear-gradient(180deg, #fff 0%, #f4f4f2 100%);
+      }
+
+      html[data-box-style="boxless"] .hero,
+      html[data-box-style="boxless"] .section,
+      html[data-box-style="boxless"] .footer,
+      html[data-box-style="boxless"] .lede-box,
+      html[data-box-style="boxless"] .podcast-card,
+      html[data-box-style="boxless"] .toc-panel,
+      html[data-box-style="boxless"] .article-shell,
+      html[data-box-style="boxless"] .paywall-card,
+      html[data-box-style="boxless"] .teaser-card,
+      html[data-box-style="boxless"] .specimen,
+      html[data-box-style="boxless"] .card,
+      html[data-box-style="boxless"] .briefing-card {
+        background: transparent;
+        box-shadow: none;
+      }
+
+      html[data-box-style="boxless"] .section,
+      html[data-box-style="boxless"] .footer {
+        padding-inline: 0;
+      }
+
+      @media (max-width: 760px) {
+        .hero-header,
+        .featured-story {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="theme-bar">
+        <div class="theme-picker">
+          <div class="picker-group">
+            <label for="link-theme-select">Links</label>
+            <select id="link-theme-select" aria-label="Link-Farbvariante auswählen">
+              <option value="editorial-red">Editorial Red</option>
+              <option value="classic-blue">Classic Blue</option>
+              <option value="ink-plum">Ink Plum</option>
+              <option value="forest-teal">Forest Teal</option>
+              <option value="amber-brown">Amber Brown</option>
+              <option value="graphite">Graphite</option>
+              <option value="graphite-red-dark">Graphite Red Dark</option>
+              <option value="graphite-red-darker">Graphite Red Darker</option>
+              <option value="warm-gray-red">Warm Gray Red</option>
+              <option value="cool-gray-red">Cool Gray Red</option>
+              <option value="stone-red">Stone Red</option>
+              <option value="newsprint-classic">Newsprint Classic</option>
+              <option value="midnight-broadcast">Midnight Broadcast</option>
+              <option value="signal-paper">Signal Paper</option>
+              <option value="data-ledger">Data Ledger</option>
+              <option value="magazine-lux">Magazine Lux</option>
+            </select>
+          </div>
+
+          <div class="picker-group">
+            <label for="box-style-select">Boxes</label>
+            <select id="box-style-select" aria-label="Box-Stil auswählen">
+              <option value="soft">Soft</option>
+              <option value="flat">Flat</option>
+              <option value="boxless">Boxless</option>
+              <option value="elevated">Elevated</option>
+              <option value="outlined">Outlined</option>
+            </select>
+          </div>
+
+          <div class="picker-group">
+            <label for="spacing-scale-select">Spacing</label>
+            <select id="spacing-scale-select" aria-label="Spacing auswählen">
+              <option value="normal">Normal</option>
+              <option value="compact">Compact</option>
+              <option value="airy">Airy</option>
+            </select>
+          </div>
+
+          <div class="picker-group">
+            <label for="page-bg-select">Page BG</label>
+            <select id="page-bg-select" aria-label="Seitenhintergrund auswählen">
+              <option value="clean">Clean</option>
+              <option value="warm-paper">Warm Paper</option>
+              <option value="cool-mist">Cool Mist</option>
+              <option value="editorial-stage">Editorial Stage</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <section class="hero">
+        <div class="eyebrow">Table.Media Link System Demo</div>
+        <div class="hero-header">
+          <div>
+            <a href="#" class="display">Live-orientierte Link-Demo für Table.Media</a>
+            <p class="intro">
+              Diese Version deckt die echten live eingesetzten Flächen besser ab:
+              Homepage-Header, Featured Stories, Briefing-Inhaltsverzeichnisse,
+              Artikel-Header, Share-Aktionen, Paywall, Podcast-Karten,
+              Briefing-Grid und Footer.
+            </p>
+          </div>
+          <div class="lede-box">
+            <span class="label">Link Palette</span>
+            <p><a href="#" class="state-default">Default</a></p>
+            <p style="margin-top: 8px"><a href="#" class="state-hover">Hover</a></p>
+            <p style="margin-top: 8px"><a href="#" class="state-visited">Visited</a></p>
+            <div class="action-row" style="margin-top: 14px">
+              <a href="#" class="button-link primary">Kostenlos testen</a>
+              <a href="#" class="button-link secondary">Bestellen</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Homepage Header / Navigation</div>
+        <div class="nav-row">
+          <a href="#" class="nav-link">Briefings</a>
+          <a href="#" class="nav-link is-hover">Unternehmen</a>
+          <a href="#" class="nav-link">Forum</a>
+          <a href="#" class="nav-link">Podcast</a>
+          <a href="#" class="nav-link">Karriere</a>
+          <a href="#" class="nav-link">Suche</a>
+        </div>
+
+        <div class="crumbs">
+          <a href="#">Europe.Table</a>
+          <span>/</span>
+          <a href="#" class="is-hover">Analyse</a>
+          <span>/</span>
+          <span>EU-Institutionen: Beamte mit deutschem Pass sind unterrepräsentiert</span>
+        </div>
+
+        <div class="hero-header" style="margin-top: 20px">
+          <div>
+            <a href="#" class="kicker">Table.Briefings</a>
+            <a href="#" class="headline-link block large" style="margin-top: 6px">
+              Lassen Sie sich briefen wie Kabinett und Vorstände. Von der Nr. 1
+            </a>
+            <p class="standfirst">
+              Wie kommen die entscheidenden Köpfe in Politik, Verwaltung,
+              Unternehmen, Verbänden, NGOs, Wissenschaft, Stiftungen, Beratung
+              und Thinktanks zu ihrem Informationsvorsprung?
+            </p>
+          </div>
+          <div class="lede-box">
+            <span class="label">Homepage CTA</span>
+            <div class="input-row" style="justify-content: stretch; margin-top: 0">
+              <input class="email-input" value="name@example.com" />
+              <a href="#" class="button-link primary">Jetzt kostenlos testen</a>
+            </div>
+            <p class="paywall-note">Keine Bankdaten. Keine automatische Verlängerung.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Featured Stories</div>
+        <article class="teaser-card featured-story">
+          <div>
+            <a href="#" class="kicker">Security.Table</a>
+            <a href="#" class="headline-link block medium" style="margin-top: 6px">
+              Internationaler Frauentag: Sicherheitsexpertinnen werben für verpflichtende Musterung für Frauen
+            </a>
+            <p class="standfirst">
+              Mehr Frauen in Sicherheitspolitik, Armee, Industrie und
+              Katastrophenschutz für mehr gesamtgesellschaftliche Resilienz.
+            </p>
+            <p class="byline">Von Katharina Horban</p>
+          </div>
+          <div class="placeholder-image"></div>
+        </article>
+
+        <article class="teaser-card featured-story" style="margin-top: 16px">
+          <div>
+            <a href="#" class="kicker is-hover">Europe.Table</a>
+            <a href="#" class="headline-link block medium is-hover" style="margin-top: 6px">
+              EU-Institutionen: Beamte mit deutschem Pass sind unterrepräsentiert
+            </a>
+            <p class="standfirst">
+              Vor allem im Europaparlament gibt es im Verhältnis zur Zahl der
+              deutschen Abgeordneten wenige Beamte mit deutschem Pass.
+            </p>
+            <p class="byline">Von Markus Grabitz</p>
+          </div>
+          <div class="placeholder-image"></div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Briefing Inhaltsverzeichnisse</div>
+        <div class="card-grid">
+          <div class="toc-panel">
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: start">
+              <div>
+                <h3>Europe.Table</h3>
+                <p class="standfirst">Inhaltsverzeichnis, Ausgabe 1144 vom 09.03.2026</p>
+              </div>
+              <div class="action-row" style="margin-top: 0">
+                <a href="#" class="utility-button">‹</a>
+                <a href="#" class="utility-button">›</a>
+              </div>
+            </div>
+            <ol class="toc-list" style="margin-top: 16px">
+              <li><a href="#"><span class="kicker">EU-Institutionen</span>: Beamte mit deutschem Pass sind unterrepräsentiert</a></li>
+              <li><a href="#"><span class="kicker">Energie</span>: IEA-Chef warnt Europa vor Rückkehr zu russischem Gas</a></li>
+              <li><a href="#"><span class="kicker">Digitalisierung</span>: Effizienzvorgaben für Rechenzentren greifen spät</a></li>
+              <li><a href="#" class="state-visited"><span class="kicker" style="color: inherit">Erweiterung</span>: Die Alternative Vollmitgliedschaft oder Wartesaal funktioniert nicht mehr</a></li>
+            </ol>
+            <div class="toc-actions">
+              <a href="#" class="toc-pill">Vollständige Ausgabe lesen</a>
+              <a href="#" class="toc-pill">Alle Ausgaben</a>
+              <a href="#" class="toc-pill is-hover">Alle Einzelartikel</a>
+            </div>
+          </div>
+
+          <div class="toc-panel">
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: start">
+              <div>
+                <h3>CEO.Table</h3>
+                <p class="standfirst">Inhaltsverzeichnis, Ausgabe 65 vom 07.03.2026</p>
+              </div>
+              <div class="action-row" style="margin-top: 0">
+                <a href="#" class="utility-button">‹</a>
+                <a href="#" class="utility-button">›</a>
+              </div>
+            </div>
+            <ol class="toc-list" style="margin-top: 16px">
+              <li><a href="#"><span class="kicker">Executive.Summary</span>: Wie der Wohnungsbau angekurbelt werden kann</a></li>
+              <li><a href="#"><span class="kicker">CEO.Talk</span>: Vattenfall-Chef warnt vor Investitionsstopp bei erneuerbaren Energien</a></li>
+              <li><a href="#"><span class="kicker">CEO.News</span>: 440 Milliarden Euro Wertschöpfungspotenzial durch Künstliche Intelligenz</a></li>
+            </ol>
+            <div class="toc-actions">
+              <a href="#" class="toc-pill">Vollständige Ausgabe lesen</a>
+              <a href="#" class="toc-pill">Alle Ausgaben</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Ticker / Must-Reads / Lists</div>
+        <ol class="ticker">
+          <li><a href="#"><span class="kicker">Presseschau</span>: Wie Trumps Krieg im Iran an Putin und die Ukraine erinnert</a></li>
+          <li><a href="#"><span class="kicker">Erweiterung</span>: Die Alternative Vollmitgliedschaft oder Wartesaal funktioniert nicht mehr</a></li>
+          <li><a href="#" class="state-visited"><span class="kicker" style="color: inherit">Best of Table</span>: Deutsche Beamte in Brüssel + Vorschläge zur EU-Erweiterung + China und der Iran-Krieg</a></li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Artikelansicht</div>
+        <article class="article-shell">
+          <div class="crumbs" style="margin-top: 0">
+            <a href="#">Europe.Table</a>
+            <span>/</span>
+            <a href="#">Analyse</a>
+            <span>/</span>
+            <a href="#" class="is-hover">Europäische Union</a>
+          </div>
+
+          <h1 class="article-headline" style="margin-top: 18px">
+            EU-Institutionen: Beamte mit deutschem Pass sind unterrepräsentiert
+          </h1>
+          <p class="article-summary">
+            Vor allem im Europaparlament gibt es im Verhältnis zur Zahl der
+            deutschen Abgeordneten wenige Beamte mit deutschem Pass.
+          </p>
+
+          <div class="article-meta">
+            <div>
+              <span class="muted">08. März 2026</span>
+              <span class="muted"> · </span>
+              <a href="#" class="author-link">Markus Grabitz</a>
+            </div>
+            <div class="article-actions">
+              <a href="#" class="utility-button">A</a>
+              <a href="#" class="utility-button">Merken</a>
+              <a href="#" class="utility-button is-hover">Teilen</a>
+            </div>
+          </div>
+
+          <div class="placeholder-image" style="margin-top: 22px"></div>
+          <p class="caption">
+            Im Europaparlament arbeiten rund 4500 Beamte. (European Union, 2026)
+          </p>
+
+          <div class="article-body">
+            <p>
+              Vor allem im Europaparlament gibt es im Verhältnis zur Zahl der
+              deutschen Abgeordneten wenige Beamte mit deutschem Pass. Die
+              Suche nach Nachwuchs läuft, doch der Anteil bleibt niedrig.
+            </p>
+            <p>
+              Das Problem betrifft nicht nur Brüssel, sondern auch die
+              institutionelle Durchlässigkeit innerhalb der
+              <a href="#">Europäischen Union</a>. Die Debatte erinnert an
+              frühere Personalfragen in der
+              <a href="#">Europäischen Kommission</a> und an laufende
+              Diskussionen über den deutschen Einfluss in EU-Behörden.
+            </p>
+          </div>
+
+          <div class="tag-row">
+            <a href="#" class="tag-link">Europäische Kommission</a>
+            <a href="#" class="tag-link">Europäischer Rat</a>
+            <a href="#" class="tag-link is-hover">Europäisches Parlament</a>
+            <a href="#" class="tag-link">Europäische Union</a>
+          </div>
+
+          <div class="social-row">
+            <a href="#" class="share-link external">Auf Bluesky teilen</a>
+            <a href="#" class="share-link">Per E-Mail teilen</a>
+            <a href="#" class="share-link">Link kopieren</a>
+            <a href="#" class="share-link is-hover">Drucken</a>
+          </div>
+
+          <div class="paywall-card">
+            <h2 class="paywall-title">Jetzt kostenlos anmelden und sofort weiterlesen</h2>
+            <p class="paywall-copy">
+              Keine Bankdaten. Keine automatische Verlängerung. Das ist die
+              zentrale Conversion-Fläche auf den Live-Artikelseiten.
+            </p>
+            <div class="input-row">
+              <input class="email-input" value="name@example.com" />
+              <a href="#" class="button-link primary">Jetzt kostenlos testen</a>
+            </div>
+            <p class="paywall-note">Sie haben bereits das Table-Briefing-Abonnement?</p>
+            <div class="action-row" style="justify-content: center">
+              <a href="#" class="button-link secondary">Anmelden und weiterlesen</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Podcast Karten</div>
+        <div class="podcast-grid">
+          <article class="podcast-card">
+            <div class="placeholder-image square"></div>
+            <a href="#" class="podcast-title">
+              Cem Özdemir gewinnt in Baden-Württemberg: die Folgen für den Bund
+            </a>
+            <div class="podcast-meta"><span class="mini-dot"></span>09.03.2026</div>
+          </article>
+          <article class="podcast-card">
+            <div class="placeholder-image square"></div>
+            <a href="#" class="podcast-title is-hover">
+              CEO Edition. Mit Alexander Glätzle, Robert Zurawski und Michael Kretschmer
+            </a>
+            <div class="podcast-meta"><span class="mini-dot"></span>07.03.2026</div>
+          </article>
+          <article class="podcast-card">
+            <div class="placeholder-image square"></div>
+            <a href="#" class="podcast-title">
+              Wie können wir die Deindustrialisierung stoppen? Mit Jürgen Kerner
+            </a>
+            <div class="podcast-meta"><span class="mini-dot"></span>06.03.2026</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Briefing Grid</div>
+        <div class="card-grid">
+          <article class="briefing-card">
+            <a href="#" class="briefing-link">Europe.Table</a>
+            <p class="standfirst">Europapolitik, Regulierung, Green Deal, Binnenmarkt, Geopolitik.</p>
+          </article>
+          <article class="briefing-card is-hover">
+            <a href="#" class="briefing-link is-hover">China.Table</a>
+            <p class="standfirst">Wirtschaftsentwicklung, Geopolitik, Trends, Analysen.</p>
+          </article>
+          <article class="briefing-card">
+            <a href="#" class="briefing-link state-visited" style="text-decoration: none">Security.Table</a>
+            <p class="standfirst">Sicherheitslage, Verteidigungspolitik und geopolitische Trends.</p>
+          </article>
+          <article class="briefing-card">
+            <a href="#" class="briefing-link">100Headlines.Table</a>
+            <p class="standfirst">Unser umfassendes Presseclipping: Jeden Morgen die 100 relevantesten Schlagzeilen.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="eyebrow">Social / External Footer Icons</div>
+        <div class="social-row">
+          <a href="#" class="social-link external">Instagram</a>
+          <a href="#" class="social-link external">Threads</a>
+          <a href="#" class="social-link external">X</a>
+          <a href="#" class="social-link external">Bluesky</a>
+          <a href="#" class="social-link external">LinkedIn</a>
+          <a href="#" class="social-link external is-hover">WhatsApp</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="eyebrow">Footer Links</div>
+        <div class="footer-grid">
+          <div>
+            <h3 style="font: 700 1rem/1.2 'Roboto Slab', Georgia, serif">Briefings</h3>
+            <div class="divider"></div>
+            <a href="#" class="footer-link">Europe</a><br />
+            <a href="#" class="footer-link is-hover">China</a><br />
+            <a href="#" class="footer-link">Climate</a>
+          </div>
+          <div>
+            <h3 style="font: 700 1rem/1.2 'Roboto Slab', Georgia, serif">Unternehmen</h3>
+            <div class="divider"></div>
+            <a href="#" class="footer-link">Redaktion</a><br />
+            <a href="#" class="footer-link">Presse</a><br />
+            <a href="#" class="footer-link">Karriere</a>
+          </div>
+          <div>
+            <h3 style="font: 700 1rem/1.2 'Roboto Slab', Georgia, serif">Testen &amp; Bestellen</h3>
+            <div class="divider"></div>
+            <a href="#" class="footer-link">Kostenlos testen</a><br />
+            <a href="#" class="footer-link">Lizenz bestellen</a><br />
+            <a href="#" class="footer-link">Beratung zu Lizenzen</a>
+          </div>
+          <div>
+            <h3 style="font: 700 1rem/1.2 'Roboto Slab', Georgia, serif">Rechtliches</h3>
+            <div class="divider"></div>
+            <a href="#" class="footer-link">Impressum</a><br />
+            <a href="#" class="footer-link">Datenschutz</a><br />
+            <a href="#" class="footer-link">AGB</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var controls = [
+          {
+            id: "link-theme-select",
+            attr: "data-link-theme",
+            storageKey: "table-media-link-demo-theme"
+          },
+          {
+            id: "box-style-select",
+            attr: "data-box-style",
+            storageKey: "table-media-link-demo-box-style"
+          },
+          {
+            id: "spacing-scale-select",
+            attr: "data-spacing-scale",
+            storageKey: "table-media-link-demo-spacing"
+          },
+          {
+            id: "page-bg-select",
+            attr: "data-page-bg",
+            storageKey: "table-media-link-demo-page-bg"
+          }
+        ];
+
+        controls.forEach(function (control) {
+          var select = document.getElementById(control.id);
+          var saved = localStorage.getItem(control.storageKey);
+
+          if (saved) {
+            root.setAttribute(control.attr, saved);
+            select.value = saved;
+          }
+
+          select.addEventListener("change", function () {
+            var value = select.value;
+            root.setAttribute(control.attr, value);
+            localStorage.setItem(control.storageKey, value);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
